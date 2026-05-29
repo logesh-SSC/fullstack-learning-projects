@@ -1,0 +1,29 @@
+version : "0.1"
+
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    networks:
+      - student-network
+
+  postgres:
+    image : postgres:latest
+    environment:
+      POSTGRES_USER: logesh
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: studentdb
+    ports:
+      - "5432:5432"
+    networks:
+      - student-network
+    volumes:
+      - postgres-student-data:/var/lib/postgresql
+      
+networks:
+  student-network:
+     driver: bridge
+
+volumes:
+  postgres-student-data:
